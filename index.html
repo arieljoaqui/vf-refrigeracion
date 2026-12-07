@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VF Refrigeración | Venta, instalación y reparación de aires, heladeras y freezers</title>
+<script>if(new Date().getMonth()===11){document.documentElement.classList.add('christmas');document.title='VF Refrigeración | Especial de Navidad y verano';}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Caveat:wght@600&display=swap">
 <style>
 :root{--bg:#fff;--soft:#fdeee3;--ink:#2a1810;--muted:#7a5a49;--blue:#d9480f;--blue-ink:#fff;--silver:#aab3c2;--line:#f1d5c3;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1210;--soft:#2a1b16;--ink:#fbeee6;--muted:#d2b8a8;--blue:#ff7a3d;--line:#4a2f24}}
 :root[data-theme="dark"]{--bg:#1c1210;--soft:#2a1b16;--ink:#fbeee6;--muted:#d2b8a8;--blue:#ff7a3d;--line:#4a2f24}
+:root.christmas{--bg:#fffdf7;--soft:#edf4ec;--ink:#24352b;--muted:#58695f;--blue:#a51f2b;--blue-ink:#fff;--line:#dce7dc;--green:#176b45;--gold:#e5b64a}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:500 1.02rem/1.65 Poppins,system-ui,sans-serif}
@@ -19,6 +21,21 @@ h1,h2,h3{line-height:1.1;font-weight:800;color:var(--blue)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 .brand{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700;font-size:1.1rem}
 .brand svg{width:42px;height:42px}
+.holiday-only{display:none}
+.christmas .holiday-only{display:block}
+.christmas .regular-only{display:none}
+.holiday-banner{align-items:center;justify-content:center;gap:10px;margin:0 0 20px;padding:12px 18px;border-radius:18px;background:var(--green);color:#fff;text-align:center;font-size:.95rem;font-weight:700}
+.christmas .holiday-banner{display:flex}
+.holiday-banner span{color:#f5d477}
+.christmas .brand{color:var(--green)}
+.christmas .top{border-bottom:2px solid var(--line)}
+.christmas .hero h1{color:var(--green)}
+.christmas .hero h1 .holiday-only{color:var(--blue)}
+.christmas .pill{background:var(--green)}
+.christmas .contact{background:var(--green)}
+.christmas .ph{color:var(--green)}
+.christmas .ph .btn.alt{background:var(--soft);color:var(--green)}
+.christmas .btn:hover{box-shadow:0 8px 18px rgba(23,107,69,.25)}
 .hero{display:grid;gap:0;align-items:stretch}
 .hero-text{padding:28px 0 36px}
 .hero h1{font-size:clamp(2rem,6vw,3.6rem);text-transform:uppercase;letter-spacing:-.01em}
@@ -87,10 +104,12 @@ VF Refrigeración
 </div>
 <a class="btn alt" href="#contacto">Contactanos</a>
 </div>
+<div class="holiday-banner holiday-only"><span aria-hidden="true">✦</span> ¡Felices fiestas! Prepará tu casa para el verano <span aria-hidden="true">✦</span></div>
 <header class="hero">
 <div class="hero-text">
-<h1>Aire acondicionado, heladera y freezer</h1>
-<span class="script">Venta de equipos A/A</span>
+<h1><span class="regular-title regular-only">Aire acondicionado, heladera y freezer</span><span class="holiday-only">Prepará tu casa para las fiestas</span></h1>
+<span class="script regular-only">Venta de equipos A/A</span>
+<span class="script holiday-only">Climatizá tus celebraciones</span>
 <div class="btns">
 <a class="btn" href="https://wa.me/5493704084477?text=Hola%20VF%20Refrigeraci%C3%B3n!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta.%0A%0ANombre%3A%0AServicio%20que%20necesito%20(venta%2C%20instalaci%C3%B3n%2C%20mantenimiento%20o%20reparaci%C3%B3n)%3A%0AEquipo%20(aire%2C%20heladera%20o%20freezer)%20y%20marca%3A%0AZona%20o%20direcci%C3%B3n%3A%0A%0AMuchas%20gracias!">Pedir presupuesto</a>
 <a class="btn alt" href="#servicios">Ver servicios</a>
