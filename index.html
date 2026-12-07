@@ -24,13 +24,10 @@ h1,h2,h3{line-height:1.1;font-weight:800;color:var(--blue)}
 .holiday-only{display:none}
 .christmas .holiday-only{display:block}
 .christmas .regular-only{display:none}
-.holiday-banner{align-items:center;justify-content:center;gap:10px;margin:0 0 20px;padding:12px 18px;border-radius:18px;background:var(--green);color:#fff;text-align:center;font-size:.95rem;font-weight:700}
-.christmas .holiday-banner{display:flex}
-.holiday-banner span{color:#f5d477}
+.christmas .count{display:flex}
 .christmas .brand{color:var(--green)}
 .christmas .top{border-bottom:2px solid var(--line)}
 .christmas .hero h1{color:var(--green)}
-.christmas .hero h1 .holiday-only{color:var(--blue)}
 .christmas .pill{background:var(--green)}
 .christmas .contact{background:var(--green)}
 .christmas .ph{color:var(--green)}
@@ -94,22 +91,68 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.88rem}
 .pill:hover{transform:translateX(8px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}}
 </style>
+<style id="christmas-design" media="not all">
+.brand{position:relative}
+.brand .hat{position:absolute;left:-7px;top:-15px;width:34px;height:26px;animation:none;transform:rotate(-18deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.badge{display:inline-block;background:#c1272d;color:#fff;border:2px solid #e3b04b;padding:6px 16px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:14px}
+.cane{height:12px;background:repeating-linear-gradient(-45deg,#c1272d 0 14px,#fff 14px 28px)}
+.pill:nth-child(even){background:#1f6b45}
+.contact{background:#14502f}
+.contact .ph .btn{background:#c1272d;color:#fff}
+.contact .ph .btn.alt{background:#fde1df;color:#c1272d}
+.hero img{border:4px solid #e3b04b}
+.lights{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:40;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:rgba(0,0,0,.35)}
+.lights i{position:absolute;top:6px;width:11px;height:16px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.28}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none}#snow{display:none}}
+:root{--bg:#0b1630;--soft:#112046;--ink:#eef3ff;--muted:#a9b8d9;--line:#2a3f78;--blue:#e63946}
+body{background:linear-gradient(180deg,#070e22,#0d1a40 55%,#0b2a3c) fixed;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 38% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 28%,#ffe9a8,transparent),radial-gradient(1px 1px at 82% 74%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 12%,#fff,transparent),radial-gradient(1px 1px at 52% 90%,#cfe4ff,transparent);background-size:340px 340px;animation:st 4s ease-in-out infinite alternate}
+@keyframes st{from{opacity:.45}to{opacity:1}}
+.wrap{position:relative;z-index:1}
+h1{color:#fff}.christmas .hero h1{color:#fff}h2,h3{color:#ffe08a}.pill h3{color:#fff}.card b{color:#ffe08a}.brand{color:#ffe08a}
+.btn.alt{background:rgba(255,255,255,.1);color:#ffe08a;border:1px solid rgba(255,224,138,.4)}
+.soft{background:rgba(17,32,70,.6)}
+.card{background:rgba(11,22,48,.8);border-color:rgba(255,224,138,.25)}
+.card:hover{box-shadow:0 0 26px rgba(255,224,138,.25)}
+.contact{background:linear-gradient(135deg,#0e4a2c,#7a1020)}
+.aurora{position:absolute;left:0;right:0;top:0;height:560px;z-index:0;pointer-events:none;filter:blur(40px);opacity:.75;background:radial-gradient(ellipse at 25% 0,rgba(46,204,113,.45),transparent 60%),radial-gradient(ellipse at 78% 8%,rgba(120,110,255,.45),transparent 60%);animation:au 14s ease-in-out infinite alternate}
+@keyframes au{from{transform:translateX(-4%) scaleY(.9)}to{transform:translateX(4%) scaleY(1.15)}}
+.count{display:flex;gap:10px;margin:0 0 22px}
+.count div{min-width:68px;text-align:center;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,224,138,.4)}
+.count b{display:block;font-size:1.7rem;line-height:1;color:#ffe08a;font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;color:var(--muted)}
+.cd-t{font-weight:700;margin:0 0 8px;color:#fff}
+.santa{position:fixed;top:78px;left:0;width:250px;z-index:35;pointer-events:none;animation:fly 26s linear 4s infinite;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+@keyframes fly{0%{transform:translate(-300px,0)}38%{transform:translate(calc(100vw + 60px),-34px)}100%{transform:translate(calc(100vw + 60px),-34px)}}
+.bauble{position:absolute;top:28px;width:2px;height:72px;background:rgba(255,255,255,.5);transform-origin:top;z-index:38;pointer-events:none;animation:sw 3.4s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.bauble::after{content:"";position:absolute;left:-14px;top:62px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),var(--c) 45%,rgba(0,0,0,.6));box-shadow:0 0 14px var(--c)}
+@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media(max-width:600px){.santa{width:170px}.bauble{display:none}}
+@media(max-width:420px){.top{flex-wrap:wrap;gap:8px}.top .btn{margin-left:auto;padding:10px 16px;font-size:.88rem}.brand{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.santa,.aurora,body::before{animation:none}.santa{display:none}}
+</style>
+<script>if(document.documentElement.classList.contains('christmas'))document.getElementById('christmas-design').media='all';</script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
 <div class="brand">
-<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="7" stroke-dasharray="5.3 5.3"/><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="6" fill="var(--bg)"/></svg>
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="7" stroke-dasharray="5.3 5.3"/><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="6" fill="var(--bg)"/></svg><svg class="hat holiday-only" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26Q8 6 30 4Q26 14 36 26Z" fill="#c1272d"/><rect x="2" y="23" width="36" height="7" rx="3.5" fill="#fff"/><circle cx="31" cy="5" r="4.5" fill="#fff"/></svg>
 VF Refrigeración
 </div>
 <a class="btn alt" href="#contacto">Contactanos</a>
 </div>
-<div class="holiday-banner holiday-only"><span aria-hidden="true">✦</span> ¡Felices fiestas! Prepará tu casa para el verano <span aria-hidden="true">✦</span></div>
 <header class="hero">
 <div class="hero-text">
-<h1><span class="regular-title regular-only">Aire acondicionado, heladera y freezer</span><span class="holiday-only">Prepará tu casa para las fiestas</span></h1>
+<span class="badge holiday-only">Navidad en VF Refrigeración</span>
+<h1>Aire acondicionado, heladera y freezer</h1>
 <span class="script regular-only">Venta de equipos A/A</span>
-<span class="script holiday-only">Climatizá tus celebraciones</span>
+<span class="script holiday-only">¡Felices Fiestas! Que no te falte el frío</span>
+<p class="cd-t holiday-only" id="cdt">Faltan para Navidad</p>
+<div class="count holiday-only" id="cd"><div><b id="cd-d">--</b><span>días</span></div><div><b id="cd-h">--</b><span>horas</span></div><div><b id="cd-m">--</b><span>min</span></div><div><b id="cd-s">--</b><span>seg</span></div></div>
 <div class="btns">
 <a class="btn" href="https://wa.me/5493704084477?text=Hola%20VF%20Refrigeraci%C3%B3n!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta.%0A%0ANombre%3A%0AServicio%20que%20necesito%20(venta%2C%20instalaci%C3%B3n%2C%20mantenimiento%20o%20reparaci%C3%B3n)%3A%0AEquipo%20(aire%2C%20heladera%20o%20freezer)%20y%20marca%3A%0AZona%20o%20direcci%C3%B3n%3A%0A%0AMuchas%20gracias!">Pedir presupuesto</a>
 <a class="btn alt" href="#servicios">Ver servicios</a>
@@ -119,6 +162,7 @@ VF Refrigeración
 </header>
 </div>
 
+<div class="cane holiday-only"></div>
 <section id="servicios">
 <div class="wrap">
 <h2>Nuestros servicios</h2>
@@ -170,14 +214,14 @@ VF Refrigeración
 <section class="contact" id="contacto">
 <div class="wrap">
 <h2>Contactanos</h2>
-<p>Contanos qué equipo tenés y qué necesitás.</p>
+<p>Contanos qué equipo tenés y qué necesitás. <span class="holiday-only">¡Felices Fiestas!</span></p>
 <div class="phones">
 <div class="ph"><b style="display:block;font-size:1.1rem;margin-bottom:2px">Fernando</b><strong>+54 9 3704 084477</strong><a class="btn" href="https://wa.me/5493704084477?text=Hola%20VF%20Refrigeraci%C3%B3n!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta.%0A%0ANombre%3A%0AServicio%20que%20necesito%20(venta%2C%20instalaci%C3%B3n%2C%20mantenimiento%20o%20reparaci%C3%B3n)%3A%0AEquipo%20(aire%2C%20heladera%20o%20freezer)%20y%20marca%3A%0AZona%20o%20direcci%C3%B3n%3A%0A%0AMuchas%20gracias!">WhatsApp</a><a class="btn alt" href="tel:+5493704084477">Llamar</a></div>
 <div class="ph"><b style="display:block;font-size:1.1rem;margin-bottom:2px">Adrián</b><strong>+54 9 2236 063239</strong><a class="btn" href="https://wa.me/5492236063239?text=Hola%20VF%20Refrigeraci%C3%B3n!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta.%0A%0ANombre%3A%0AServicio%20que%20necesito%20(venta%2C%20instalaci%C3%B3n%2C%20mantenimiento%20o%20reparaci%C3%B3n)%3A%0AEquipo%20(aire%2C%20heladera%20o%20freezer)%20y%20marca%3A%0AZona%20o%20direcci%C3%B3n%3A%0A%0AMuchas%20gracias!">WhatsApp</a><a class="btn alt" href="tel:+5492236063239">Llamar</a></div>
 </div>
 </div>
 </section>
-<footer>© VF Refrigeración</footer>
+<footer><span class="holiday-only">¡Felices Fiestas! </span>© VF Refrigeración</footer>
 <script>
 (function(){
 var d=document.documentElement;
@@ -189,6 +233,40 @@ els.forEach(function(el){
 var i=Array.prototype.indexOf.call(el.parentNode.children,el);
 el.style.setProperty('--d',(i%4)*0.12+'s');
 el.classList.add('rv');io.observe(el);});
+})();
+</script>
+<svg class="santa holiday-only" viewBox="0 0 260 90" aria-hidden="true"><path d="M14 72Q60 80 128 72" stroke="#e3b04b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22 42H112Q124 42 120 57L110 66H30Q18 62 22 42Z" fill="#c1272d"/><circle cx="46" cy="38" r="15" fill="#1f6b45"/><rect x="60" y="26" width="22" height="22" rx="5" fill="#c1272d"/><circle cx="71" cy="20" r="9" fill="#f5c6a5"/><path d="M62 17Q71 0 82 14Z" fill="#c1272d"/><circle cx="83" cy="13" r="4" fill="#fff"/><rect x="62" y="21" width="18" height="5" rx="2.5" fill="#fff"/><path d="M122 56Q170 46 205 52" stroke="#e3b04b" stroke-width="2" fill="none"/><ellipse cx="215" cy="52" rx="24" ry="12" fill="#8b5a2b"/><path d="M200 60V82M212 62V84M228 60V82" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><circle cx="240" cy="40" r="10" fill="#8b5a2b"/><path d="M236 32L230 14M236 24L226 22M243 31L250 14M246 24L256 22" stroke="#d9c7a0" stroke-width="3" stroke-linecap="round"/><circle cx="250" cy="43" r="4.5" fill="#ff3b3b"/></svg>
+<div class="aurora holiday-only" aria-hidden="true"></div>
+<div class="bauble holiday-only" style="left:4%;--c:#e63946;--dl:0s" aria-hidden="true"></div><div class="bauble holiday-only" style="left:9%;--c:#ffd24a;--dl:-1.2s" aria-hidden="true"></div><div class="bauble holiday-only" style="right:5%;--c:#2ecc71;--dl:-2.1s" aria-hidden="true"></div>
+<div class="lights holiday-only" id="lights" aria-hidden="true"></div><canvas class="holiday-only" id="snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+if(!document.documentElement.classList.contains('christmas'))return;
+var L=document.getElementById('lights'),cols=['#ff3b3b','#2ecc71','#ffd24a','#ffffff'];
+var n=Math.ceil(window.innerWidth/42);
+for(var i=0;i<n;i++){var b=document.createElement('i');b.style.left=(i*42+8)+'px';b.style.setProperty('--c',cols[i%4]);b.style.setProperty('--dl',(i%5)*0.3+'s');L.appendChild(b);}
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,fl=[];
+function rs(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+rs();window.addEventListener('resize',rs);
+var N=W<600?40:80;
+for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+1,v:Math.random()*0.8+0.4,p:Math.random()*6});
+function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';
+fl.forEach(function(s){s.y+=s.v;s.p+=0.015;s.x+=Math.sin(s.p)*0.5;if(s.y>H+5){s.y=-5;s.x=Math.random()*W;}
+x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();});requestAnimationFrame(f);}
+f();
+})();
+</script>
+<script>
+(function(){
+if(!document.documentElement.classList.contains('christmas'))return;
+var now=new Date(),t=new Date(now.getFullYear(),11,25,0,0,0),e=['cd-d','cd-h','cd-m','cd-s'].map(function(i){return document.getElementById(i)});
+if(now>=t)t.setFullYear(t.getFullYear()+1);
+function p(v){return v<10?'0'+v:''+v}
+function u(){var s=Math.floor((t-new Date())/1000);
+if(s<=0){document.getElementById('cdt').textContent='¡Feliz Navidad!';document.getElementById('cd').style.display='none';return}
+e[0].textContent=Math.floor(s/86400);e[1].textContent=p(Math.floor(s%86400/3600));e[2].textContent=p(Math.floor(s%3600/60));e[3].textContent=p(s%60);}
+u();setInterval(u,1000);
 })();
 </script>
 </body>
